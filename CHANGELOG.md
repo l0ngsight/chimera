@@ -27,6 +27,9 @@ All notable changes to Chimera are listed here. The format follows
   `STY`, so agents cannot act on your desktop session or terminal multiplexer by default. The docs now say
   what the guard and the deny lists do and do not cover.
 - Updated rustls, rustls-webpki and webpki-root-certs to fix six advisories reported by `cargo audit`.
+- Updated url to 2.5.9 (RUSTSEC-2026-0592, stack overflow in `Url::origin()` on nested `blob:` URLs), tokio
+  to 1.54.1 (RUSTSEC-2026-0386, unsound `AsyncFd` constructors) and rustix to 1.1.6 (RUSTSEC-2026-0486,
+  unsound xattr functions). Chimera does not call the affected functions itself.
 
 ### Changed
 - A runtime in `chimera.yaml` with a built-in name is merged key by key over the built-in definition instead
